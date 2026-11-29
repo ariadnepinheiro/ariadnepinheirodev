@@ -854,11 +854,22 @@ section { padding: var(--space-11) 0; }
     background: var(--color-surface-2);
   }
 
-  .hero .container, .about .container, .contact .container {
-    grid-template-columns: 1fr;
+  .hero {
+    padding: calc(76px + var(--space-5)) 0 var(--space-8);
   }
-  .hero-visual { order: -1; max-width: 420px; margin: 0 auto var(--space-4); }
-  .about-visual { max-width: 340px; margin: 0 auto; }
+  section {
+    padding: var(--space-9) 0;
+  }
+  .hero .container, .about .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .contact .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .hero-visual { order: -1; max-width: 420px; width: 100%; margin: 0 auto; }
+  .about-visual { max-width: 320px; width: 100%; margin: 0 auto; }
   .service-row { grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-6) 0; }
   .service-index { font-size: var(--text-base); }
   .projects-grid { grid-template-columns: 1fr; }
@@ -867,19 +878,33 @@ section { padding: var(--space-11) 0; }
 
 @media (max-width: 760px) {
   .hero-stats { gap: var(--space-5); }
-  .projects-divider { aspect-ratio: 4/5; }
-  .projects-divider-copy { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-bg) 92%, transparent) 70%); align-items: flex-end; padding-bottom: var(--space-6); }
+  .projects-divider { aspect-ratio: 16 / 10; margin-bottom: var(--space-6); }
+  .projects-divider-copy { background: linear-gradient(180deg, transparent 15%, color-mix(in srgb, var(--color-bg) 92%, transparent) 75%); align-items: flex-end; padding: var(--space-5); }
 }
 
 @media (max-width: 640px) {
   .main-nav {
     padding: var(--space-3) var(--space-5) var(--space-5);
   }
+  .hero {
+    padding: calc(76px + var(--space-4)) 0 var(--space-7);
+  }
+  section {
+    padding: var(--space-8) 0;
+  }
+  .hero .container, .about .container {
+    gap: var(--space-4);
+  }
+  .section-head {
+    margin-bottom: var(--space-6);
+    gap: var(--space-3);
+  }
   .hero-badge {
     border-radius: var(--radius-md);
     padding: 0.45rem 0.75rem;
   }
   .about-facts { grid-template-columns: 1fr; gap: var(--space-4); }
+  .footer-meta { padding-right: 3.5rem; }
 }
 
 @media (max-width: 480px) {
