@@ -1,0 +1,153 @@
+(function () {
+  "use strict";
+
+  /* ---------- Theme toggle ---------- */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById("theme-toggle");
+
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (prefersDark) root.setAttribute("data-theme", "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+      } else {
+        root.setAttribute("data-theme", "dark");
+      }
+    });
+  }
+
+  /* ---------- Header scroll state ---------- */
+  var header = document.getElementById("site-header");
+  function onScroll() {
+    if (window.scrollY > 8) {
+      header.classList.add("is-scrolled");
+    } else {
+      header.classList.remove("is-scrolled");
+    }
+    toggleBackToTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById("nav-toggle");
+  var mainNav = document.getElementById("main-nav");
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", function () {
+      var isOpen = mainNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- Scroll reveal (progressive enhancement) ----------
+     Elements are visible by default (see CSS). Only elements that start
+     OUTSIDE the initial viewport get "armed" (hidden) so they can animate
+     in as the user scrolls to them. Anything already in view on load stays
+     visible immediately — this keeps the page fully readable even if JS
+     fails or a tool screenshots without scrolling. */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+  if ("IntersectionObserver" in window) {
+    var toObserve = [];
+    revealEls.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top > viewportH * 1.05) {
+        el.classList.add("reveal-armed");
+        toObserve.push(el);
+      }
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            entry.target.classList.remove("reveal-armed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    toObserve.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------- Back to top ---------- */
+  var backToTop = document.getElementById("back-to-top");
+  function toggleBackToTop() {
+    if (!backToTop) return;
+    if (window.scrollY > 500) {
+      backToTop.classList.add("is-visible");
+    } else {
+      backToTop.classList.remove("is-visible");
+    }
+  }
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Contact form (mailto fallback) ---------- */
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("form-status");
+
+  function setError(rowId, show) {
+    var row = document.getElementById(rowId);
+    if (!row) return;
+    row.classList.toggle("has-error", show);
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var message = document.getElementById("message").value.trim();
+
+      var nameOk = name.length > 1;
+      var emailOk = isValidEmail(email);
+      var messageOk = message.length > 4;
+
+      setError("row-name", !nameOk);
+      setError("row-email", !emailOk);
+      setError("row-message", !messageOk);
+
+      if (!nameOk || !emailOk || !messageOk) {
+        status.textContent = "";
+        status.classList.remove("is-visible");
+        return;
+      }
+
+      var subject = encodeURIComponent("Contato pelo portfólio — " + name);
+      var body = encodeURIComponent(
+        "Nome: " + name + "\nE-mail: " + email + "\n\nMensagem:\n" + message
+      );
+      var mailtoUrl = "mailto:ariadne.pinheiro@gmail.com?subject=" + subject + "&body=" + body;
+
+      window.location.href = mailtoUrl;
+
+      status.textContent = "Abrindo seu cliente de e-mail com a mensagem pronta para envio…";
+      status.classList.add("is-visible");
+    });
+  }
+})();
