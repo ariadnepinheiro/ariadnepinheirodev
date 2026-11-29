@@ -67,7 +67,7 @@
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 900 && mainNav.classList.contains("is-open")) {
+      if (window.innerWidth > 960 && mainNav.classList.contains("is-open")) {
         setMenuOpen(false);
       }
     });
@@ -145,6 +145,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
+      var isEn = form.getAttribute("data-lang") === "en" || document.documentElement.lang === "en";
+      var subjectSelect = document.getElementById("subject-type");
+      var subjectType = subjectSelect ? subjectSelect.value : "";
       var name = document.getElementById("name").value.trim();
       var email = document.getElementById("email").value.trim();
       var message = document.getElementById("message").value.trim();
@@ -163,15 +166,27 @@
         return;
       }
 
-      var subject = encodeURIComponent("Contato pelo portfólio — " + name);
-      var body = encodeURIComponent(
-        "Nome: " + name + "\nE-mail: " + email + "\n\nMensagem:\n" + message
-      );
-      var mailtoUrl = "mailto:ariadne.pinheiro@gmail.com?subject=" + subject + "&body=" + body;
+      var rawSubject = subjectType
+        ? "[" + subjectType + "] " + name
+        : (isEn ? "Portfolio Inquiry — " : "Contato pelo site — ") + name;
+
+      var rawBody = isEn
+        ? (subjectType ? "Inquiry Type: " + subjectType + "\n" : "") +
+          "Name / Organization: " + name + "\nEmail: " + email + "\n\nContext / Details:\n" + message
+        : (subjectType ? "Objetivo: " + subjectType + "\n" : "") +
+          "Nome / Empresa: " + name + "\nE-mail: " + email + "\n\nMensagem:\n" + message;
+
+      var mailtoUrl =
+        "mailto:ariadne.pinheiro@gmail.com?subject=" +
+        encodeURIComponent(rawSubject) +
+        "&body=" +
+        encodeURIComponent(rawBody);
 
       window.location.href = mailtoUrl;
 
-      status.textContent = "Abrindo seu cliente de e-mail com a mensagem pronta para envio…";
+      status.textContent = isEn
+        ? "Opening your default email client with the structured message ready to send…"
+        : "Abrindo seu cliente de e-mail com a mensagem pronta para envio…";
       status.classList.add("is-visible");
     });
   }
