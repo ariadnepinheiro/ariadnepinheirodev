@@ -35,16 +35,41 @@
   /* ---------- Mobile nav ---------- */
   var navToggle = document.getElementById("nav-toggle");
   var mainNav = document.getElementById("main-nav");
+  function setMenuOpen(isOpen) {
+    if (!navToggle || !mainNav) return;
+    mainNav.classList.toggle("is-open", isOpen);
+    if (header) header.classList.toggle("is-menu-open", isOpen);
+    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    var label = isOpen
+      ? navToggle.getAttribute("data-label-close")
+      : navToggle.getAttribute("data-label-open");
+    if (label) navToggle.setAttribute("aria-label", label);
+  }
   if (navToggle && mainNav) {
     navToggle.addEventListener("click", function () {
-      var isOpen = mainNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      var isOpen = !mainNav.classList.contains("is-open");
+      setMenuOpen(isOpen);
     });
     mainNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        mainNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
+        setMenuOpen(false);
       });
+    });
+    document.addEventListener("click", function (e) {
+      if (mainNav.classList.contains("is-open") && header && !header.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mainNav.classList.contains("is-open")) {
+        setMenuOpen(false);
+        navToggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900 && mainNav.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
     });
   }
 
