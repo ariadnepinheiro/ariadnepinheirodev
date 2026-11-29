@@ -34,12 +34,19 @@
 
   /* ---------- Mobile nav ---------- */
   var navToggle = document.getElementById("nav-toggle");
+  var navToggleIcon = document.getElementById("nav-toggle-icon");
   var mainNav = document.getElementById("main-nav");
   function setMenuOpen(isOpen) {
     if (!navToggle || !mainNav) return;
     mainNav.classList.toggle("is-open", isOpen);
     if (header) header.classList.toggle("is-menu-open", isOpen);
     navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (navToggleIcon) {
+      navToggleIcon.setAttribute(
+        "d",
+        isOpen ? "M6 6l12 12M18 6L6 18" : "M3 6h18M3 12h18M3 18h18"
+      );
+    }
     var label = isOpen
       ? navToggle.getAttribute("data-label-close")
       : navToggle.getAttribute("data-label-open");
