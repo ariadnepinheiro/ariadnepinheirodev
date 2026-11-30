@@ -6,7 +6,7 @@
 <title>Ariadne Pinheiro | Senior Software Engineer & Forward Deployed AI Engineer</title>
 <meta name="description" content="Ariadne Pinheiro — Senior Software Engineer and Forward Deployed AI Engineer with 19+ years building mission-critical systems. Specializing in Generative AI, RAG, C#, .NET 10, PHP (CMS & LMS platforms), and Python for B2B consulting, legacy modernization, and senior engineering leadership.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261129-4">
+<link rel="stylesheet" href="style.css?v=20261129-5">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -34,7 +34,7 @@
     </nav>
     <div class="header-actions">
       <div class="lang-toggle">
-        <a href="index.html" onclick="localStorage.setItem('userLang', 'pt')">PT</a><span>|</span><a href="en.html" class="active" onclick="localStorage.setItem('userLang', 'en')">EN</a>
+        <a href="index.html" data-set-lang="pt">PT</a><span>|</span><a href="en.html" class="active" data-set-lang="en">EN</a>
       </div>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -92,7 +92,7 @@
       </div>
       <div class="about-body reveal">
         <span class="eyebrow">Profile &amp; Credentials</span>
-        <h2 class="section-label" style="margin: var(--space-3) 0 var(--space-6);">Battle-tested technical leadership where software cannot fail</h2>
+        <h2 class="section-label">Battle-tested technical leadership where software cannot fail</h2>
         <p>I operate on the technical front lines as a <strong>Senior Software Engineer and Forward Deployed AI Engineer</strong>. I embed directly with executive stakeholders and cross-functional teams to diagnose operational bottlenecks, scope high-ROI technical roadmaps, and ship resilient systems end-to-end — from architectural discovery to monitored cloud deployment.</p>
         <p>Across 19+ years, I have architected, sustained, and evolved enterprise systems, portals, and <strong>mission-critical CMS and LMS platforms handling millions of concurrent requests</strong> in strictly regulated environments. I specialize in both custom software delivery and zero-downtime modernization of legacy monoliths (ASP.NET WebForms/MVC, PHP ecosystems, and heavy Oracle SQL / SQL Server databases) into clean, modular systems in <strong>C#, .NET 10, PHP, and Python</strong>, enforcing <strong>Clean Architecture, DDD, Hexagonal Architecture, TDD/BDD</strong>, and automated quality gates (<strong>SonarQube</strong>).</p>
         <p>Beyond surface-level AI wrappers, I build <strong>Generative AI, custom LLM workflows, and RAG pipelines</strong> engineered for accuracy, observability, cybersecurity, and strict data privacy compliance (GDPR / LGPD). This approach is grounded in academic R&amp;D in Machine Learning and computational privacy (<strong>UFF/CAPES</strong>, with technical validation alongside <strong>ParisTech</strong>), an <strong>MBA in IT Governance (UFRJ)</strong>, and postgraduate specialization in <strong>Cybersecurity &amp; Information Security</strong>.</p>
@@ -114,7 +114,7 @@
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">How We Can Work Together</span>
-          <h2 class="section-label" style="margin-top: var(--space-3);">Services &amp; Engagement Models</h2>
+          <h2 class="section-label">Services &amp; Engagement Models</h2>
         </div>
         <p class="section-sub">Structured engagements for organizations unblocking critical initiatives and hiring teams seeking senior engineering ownership from day one.</p>
       </div>
@@ -188,7 +188,7 @@
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">Core Competencies</span>
-          <h2 class="section-label" style="margin-top: var(--space-3);">Technical Stack &amp; Methodologies</h2>
+          <h2 class="section-label">Technical Stack &amp; Methodologies</h2>
         </div>
         <p class="section-sub">Production-hardened expertise spanning enterprise architecture, applied artificial intelligence, high-volume databases, and cloud infrastructure.</p>
       </div>
@@ -250,7 +250,7 @@
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">Proven Impact</span>
-          <h2 class="section-label" style="margin-top: var(--space-3);">Why Organizations Trust My Engineering</h2>
+          <h2 class="section-label">Why Organizations Trust My Engineering</h2>
         </div>
         <p class="section-sub">How I turn high-stakes technical and regulatory complexity into predictable, secure, and maintainable software outcomes.</p>
       </div>
@@ -302,7 +302,7 @@
     <div class="container">
       <div class="contact-info reveal">
         <span class="eyebrow">Contact</span>
-        <h2 class="section-label" style="margin-top: var(--space-3);">Let's discuss your project or engineering role.</h2>
+        <h2 class="section-label">Let's discuss your project or engineering role.</h2>
         <p>Whether you are scoping a strategic B2B consulting engagement (ready for international B2B invoicing) or hiring for Senior, Staff, or Forward Deployed roles — I reply within 1 business day.</p>
         <div class="contact-links">
           <a class="contact-link" href="mailto:ariadne.pinheiro@gmail.com">
@@ -353,7 +353,7 @@
           <textarea id="message" name="message" placeholder="Briefly share your technical challenge, project scope, or open role..." required></textarea>
           <span class="form-error">Please write a brief message.</span>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">
+        <button type="submit" class="btn btn-primary btn-block">
           Send Message
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
         </button>
@@ -385,11 +385,12 @@
       <span>© <span id="year"></span> Corsa Dourada Digital Solutions · Ariadne Pinheiro. All rights reserved.</span>
       <span>Senior Software Engineer &amp; Forward Deployed AI Engineer | Rio de Janeiro, Brazil (Global Remote)</span>
     </div>
+    <p class="footer-privacy">Privacy (GDPR / LGPD): this static website uses zero tracking cookies, zero third-party scripts, and stores no server-side personal data. The contact form simply opens your local email client; data inquiries may be sent to ariadne.pinheiro@gmail.com.</p>
   </div>
 </footer>
 <button class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
-<script src="app.js?v=20261129-4"></script>
+<script src="app.js?v=20261129-5"></script>
 </body>
 </html>

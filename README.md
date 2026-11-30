@@ -32,12 +32,15 @@ O site foi projetado intencionalmente sob o princípio de **engenharia enxuta (*
 
 ```text
 .
-├── index.html   # Versão principal em Português (PT-BR)
-├── en.html      # Versão internacional em Inglês (EN)
-├── style.css    # Design tokens, layout responsivo e temas claro/escuro
-├── app.js       # Tema, menu mobile acessível, animações e formulário bilíngue
-├── assets/      # Ilustrações otimizadas (.webp), favicon (.svg) e currículos ATS (.pdf)
-└── fonts/       # Ativos tipográficos locais de apoio
+├── .htaccess                # Cabeçalhos HTTP de segurança (CSP, HSTS, COOP/CORP, X-Robots-Tag)
+├── .well-known/security.txt # Canal oficial de divulgação responsável (RFC 9116)
+├── robots.txt               # Controle de indexação (protege PDFs de busca direta)
+├── index.html               # Versão principal em Português (PT-BR)
+├── en.html                  # Versão internacional em Inglês (EN)
+├── style.css                # Design tokens, fontes locais, layout responsivo e temas
+├── app.js                   # Tema, idioma, menu mobile acessível e formulário bilíngue
+├── assets/                  # Ilustrações (.webp claro/escuro), favicon (.svg) e CVs (.pdf)
+└── fonts/                   # Tipografia auto-hospedada em WOFF2 (Cabinet Grotesk & Satoshi)
 ```
 
 ---

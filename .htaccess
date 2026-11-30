@@ -1,0 +1,24 @@
+# Hardening de seguranca e cache — Hostinger / LiteSpeed
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"
+
+  # Impede indexacao direta dos CVs em mecanismos de busca mantendo download livre
+  <FilesMatch "\.(pdf)$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  # Cache longo e imutavel para fontes WOFF2 e ilustracoes estaticas
+  <FilesMatch "\.(woff2|webp|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -8,15 +8,7 @@
   <meta name="description"
     content="Ariadne Pinheiro — Engenheira de Software Sênior e Forward Deployed AI Engineer com 19+ anos em sistemas de missão crítica. Especialista em IA Generativa, RAG, C#, .NET 10, PHP (CMSs e LMSs) e Python para projetos B2B, modernização de legados e liderança técnica.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261129-4">
-  <script>
-    if (!localStorage.getItem('userLang')) {
-      var browserLang = navigator.language || navigator.userLanguage;
-      if (browserLang.toLowerCase().startsWith('en')) {
-        window.location.replace('en.html');
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="style.css?v=20261129-5">
 </head>
 
 <body>
@@ -45,8 +37,8 @@
       </nav>
       <div class="header-actions">
         <div class="lang-toggle">
-          <a href="index.html" class="active" onclick="localStorage.setItem('userLang', 'pt')">PT</a><span>|</span><a
-            href="en.html" onclick="localStorage.setItem('userLang', 'en')">EN</a>
+          <a href="index.html" class="active" data-set-lang="pt">PT</a><span>|</span><a
+            href="en.html" data-set-lang="en">EN</a>
         </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -125,7 +117,7 @@
         </div>
         <div class="about-body reveal">
           <span class="eyebrow">Perfil &amp; Credenciais</span>
-          <h2 class="section-label" style="margin: var(--space-3) 0 var(--space-6);">Senioridade técnica comprovada onde
+          <h2 class="section-label">Senioridade técnica comprovada onde
             o software não pode falhar</h2>
           <p>Atuo na linha de frente técnica como <strong>Engenheira de Software Sênior e Forward Deployed AI
               Engineer</strong>. Minha especialidade é entrar em cenários corporativos complexos, dialogar diretamente
@@ -180,7 +172,7 @@
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Como Posso Ajudar</span>
-            <h2 class="section-label" style="margin-top: var(--space-3);">Serviços &amp; Modelos de Atuação</h2>
+            <h2 class="section-label">Serviços &amp; Modelos de Atuação</h2>
           </div>
           <p class="section-sub">Frentes estruturadas para empresas que precisam destravar projetos estratégicos e para
             recrutadores que buscam liderança técnica pronta para performar desde o primeiro dia.</p>
@@ -285,7 +277,7 @@
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Competências</span>
-            <h2 class="section-label" style="margin-top: var(--space-3);">Stack Técnica &amp; Metodologias</h2>
+            <h2 class="section-label">Stack Técnica &amp; Metodologias</h2>
           </div>
           <p class="section-sub">Domínio consolidado em produção cobrindo arquitetura corporativa, inteligência
             artificial aplicada, bancos de dados pesados e infraestrutura em nuvem.</p>
@@ -348,7 +340,7 @@
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Impacto Real</span>
-            <h2 class="section-label" style="margin-top: var(--space-3);">Diferenciais em Ambientes Críticos</h2>
+            <h2 class="section-label">Diferenciais em Ambientes Críticos</h2>
           </div>
           <p class="section-sub">Como transformo complexidade técnica e regulatória em entregas previsíveis, seguras e
             sustentáveis no longo prazo.</p>
@@ -429,7 +421,7 @@
       <div class="container">
         <div class="contact-info reveal">
           <span class="eyebrow">Contato</span>
-          <h2 class="section-label" style="margin-top: var(--space-3);">Vamos conversar sobre o seu projeto ou
+          <h2 class="section-label">Vamos conversar sobre o seu projeto ou
             oportunidade.</h2>
           <p>Seja para contratar um projeto estratégico / consultoria B2B (via empresa constituída) ou para discutir
             posições Sênior, Staff e Forward Deployed no Brasil ou exterior — retorno em até 1 dia útil.</p>
@@ -503,7 +495,7 @@
               required></textarea>
             <span class="form-error">Escreva uma breve mensagem.</span>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">
+          <button type="submit" class="btn btn-primary btn-block">
             Enviar mensagem
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
@@ -542,6 +534,7 @@
         <span>© <span id="year"></span> Corsa Dourada Soluções Digitais · CNPJ: 61.218.378/0001-50.</span>
         <span>Engenheira de Software Sênior &amp; Forward Deployed AI Engineer | Rio de Janeiro, Brasil (Atuação Global)</span>
       </div>
+      <p class="footer-privacy">Privacidade &amp; LGPD: este site não utiliza cookies de rastreamento, scripts de terceiros nem armazena dados em servidor. O formulário apenas prepara a mensagem no seu próprio cliente de e-mail; solicitações relativas a dados podem ser enviadas a ariadne.pinheiro@gmail.com.</p>
     </div>
   </footer>
   <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">
@@ -550,7 +543,7 @@
       <path d="M12 19V5M5 12l7-7 7 7" />
     </svg>
   </button>
-  <script src="app.js?v=20261129-4"></script>
+  <script src="app.js?v=20261129-5"></script>
 </body>
 
 </html>

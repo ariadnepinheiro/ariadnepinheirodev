@@ -1,6 +1,25 @@
 (function () {
   "use strict";
 
+  /* ---------- Language preference & initial redirect ---------- */
+  try {
+    if (!localStorage.getItem("userLang") && document.documentElement.lang === "pt-BR") {
+      var browserLang = navigator.language || navigator.userLanguage || "";
+      if (browserLang.toLowerCase().indexOf("en") === 0) {
+        window.location.replace("en.html");
+        return;
+      }
+    }
+  } catch (e) {}
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      try {
+        localStorage.setItem("userLang", link.getAttribute("data-set-lang"));
+      } catch (e) {}
+    });
+  });
+
   /* ---------- Theme toggle ---------- */
   var root = document.documentElement;
   var themeToggle = document.getElementById("theme-toggle");
