@@ -1,9 +1,20 @@
+/* Refresh do site ariadnepinheiro.dev — app.js
+   Sem handlers inline e sem scripts inline no HTML (CSP: script-src 'self').
+   LocalStorage: "ap-theme" (light|dark) e "ap-lang" (pt|en). */
 (function () {
   "use strict";
 
-  /* ---------- Language preference & initial redirect ---------- */
+  var root = document.documentElement;
+  var isEn = root.lang === "en";
+  var LABELS = isEn
+    ? { open: "Open menu", close: "Close menu", top: "Back to top", theme: "Toggle dark/light mode", nav: "Main Navigation" }
+    : { open: "Abrir menu", close: "Fechar menu", top: "Voltar ao topo", theme: "Alternar modo claro/escuro", nav: "Navegação principal" };
+
+  /* ---------- Preferência de idioma & redirecionamento inicial ----------
+     Comportamento do site original: sem preferência salva, visitantes com o
+     navegador em inglês são levados de index.html para en.html. */
   try {
-    if (!localStorage.getItem("userLang") && document.documentElement.lang === "pt-BR") {
+    if (!localStorage.getItem("ap-lang") && !isEn) {
       var browserLang = navigator.language || navigator.userLanguage || "";
       if (browserLang.toLowerCase().indexOf("en") === 0) {
         window.location.replace("en.html");
@@ -12,123 +23,124 @@
     }
   } catch (e) {}
 
+  /* Os links PT | EN do cabeçalho salvam a preferência para o próximo acesso. */
   document.querySelectorAll("[data-set-lang]").forEach(function (link) {
     link.addEventListener("click", function () {
       try {
-        localStorage.setItem("userLang", link.getAttribute("data-set-lang"));
+        localStorage.setItem("ap-lang", link.getAttribute("data-set-lang"));
       } catch (e) {}
     });
   });
 
-  /* ---------- Theme toggle ---------- */
-  var root = document.documentElement;
+  /* ---------- Tema claro/escuro ---------- */
   var themeToggle = document.getElementById("theme-toggle");
-
-  function syncThemeImages(isDark) {
-    document.querySelectorAll("img[data-src-light][data-src-dark]").forEach(function (img) {
-      var nextSrc = isDark ? img.getAttribute("data-src-dark") : img.getAttribute("data-src-light");
-      if (nextSrc && img.getAttribute("src") !== nextSrc) {
-        img.setAttribute("src", nextSrc);
-      }
-    });
-  }
 
   var savedTheme = null;
   try {
-    savedTheme = localStorage.getItem("userTheme");
+    savedTheme = localStorage.getItem("ap-theme");
   } catch (e) {}
-  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var initialDark = savedTheme ? savedTheme === "dark" : prefersDark;
-  if (initialDark) {
-    root.setAttribute("data-theme", "dark");
-  } else {
-    root.removeAttribute("data-theme");
+  if (savedTheme !== "dark" && savedTheme !== "light") {
+    savedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-  syncThemeImages(initialDark);
+  root.setAttribute("data-theme", savedTheme);
 
+  function applyThemeLabels() {
+    if (!themeToggle) return;
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", LABELS.theme);
+  }
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var isDark = root.getAttribute("data-theme") === "dark";
-      var nextDark = !isDark;
-      if (nextDark) {
-        root.setAttribute("data-theme", "dark");
-      } else {
-        root.removeAttribute("data-theme");
-      }
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
       try {
-        localStorage.setItem("userTheme", nextDark ? "dark" : "light");
+        localStorage.setItem("ap-theme", next);
       } catch (e) {}
-      syncThemeImages(nextDark);
+      applyThemeLabels();
     });
   }
+  applyThemeLabels();
 
-  /* ---------- Header scroll state ---------- */
+  /* ---------- Header com rolagem / voltar ao topo ---------- */
   var header = document.getElementById("site-header");
+  var backToTop = document.getElementById("back-to-top");
+
   function onScroll() {
-    if (window.scrollY > 8) {
-      header.classList.add("is-scrolled");
-    } else {
-      header.classList.remove("is-scrolled");
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (backToTop) {
+      backToTop.classList.toggle("is-visible", window.scrollY > 600);
+      backToTop.setAttribute("aria-label", LABELS.top);
     }
-    toggleBackToTop();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Mobile nav ---------- */
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- Menu mobile ---------- */
   var navToggle = document.getElementById("nav-toggle");
   var navToggleIcon = document.getElementById("nav-toggle-icon");
   var mainNav = document.getElementById("main-nav");
-  function setMenuOpen(isOpen) {
+
+  function setMenu(open) {
     if (!navToggle || !mainNav) return;
-    mainNav.classList.toggle("is-open", isOpen);
-    if (header) header.classList.toggle("is-menu-open", isOpen);
-    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    mainNav.classList.toggle("is-open", open);
+    if (header) header.classList.toggle("is-menu-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? LABELS.close : LABELS.open);
     if (navToggleIcon) {
       navToggleIcon.setAttribute(
         "d",
-        isOpen ? "M6 6l12 12M18 6L6 18" : "M3 6h18M3 12h18M3 18h18"
+        open ? "M6 6l12 12M18 6L6 18" : "M3 6h18M3 12h18M3 18h18"
       );
     }
-    var label = isOpen
-      ? navToggle.getAttribute("data-label-close")
-      : navToggle.getAttribute("data-label-open");
-    if (label) navToggle.setAttribute("aria-label", label);
   }
   if (navToggle && mainNav) {
     navToggle.addEventListener("click", function () {
-      var isOpen = !mainNav.classList.contains("is-open");
-      setMenuOpen(isOpen);
+      setMenu(!mainNav.classList.contains("is-open"));
     });
     mainNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        setMenuOpen(false);
+        setMenu(false);
       });
     });
     document.addEventListener("click", function (e) {
       if (mainNav.classList.contains("is-open") && header && !header.contains(e.target)) {
-        setMenuOpen(false);
+        setMenu(false);
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mainNav.classList.contains("is-open")) {
-        setMenuOpen(false);
+        setMenu(false);
         navToggle.focus();
       }
     });
     window.addEventListener("resize", function () {
       if (window.innerWidth > 960 && mainNav.classList.contains("is-open")) {
-        setMenuOpen(false);
+        setMenu(false);
       }
     });
   }
 
-  /* ---------- Scroll reveal (progressive enhancement) ----------
-     Elements are visible by default (see CSS). Only elements that start
-     OUTSIDE the initial viewport get "armed" (hidden) so they can animate
-     in as the user scrolls to them. Anything already in view on load stays
-     visible immediately — this keeps the page fully readable even if JS
-     fails or a tool screenshots without scrolling. */
+  /* ---------- Marca: voltar ao topo ---------- */
+  var brand = document.querySelector(".brand");
+  if (brand) {
+    brand.addEventListener("click", function (e) {
+      e.preventDefault();
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- Animação de entrada (reveal) ----------
+     Elementos visíveis por padrão (ver CSS). Só os que começam FORA da
+     viewport inicial são "armados" (deslocados 14px) para animar ao entrar
+     na tela. Sem JS, tudo continua legível — igual ao site original. */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   var viewportH = window.innerHeight || document.documentElement.clientHeight;
 
@@ -154,90 +166,57 @@
       },
       { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
-    toObserve.forEach(function (el) { observer.observe(el); });
-  }
-
-  /* ---------- Back to top ---------- */
-  var backToTop = document.getElementById("back-to-top");
-  function toggleBackToTop() {
-    if (!backToTop) return;
-    if (window.scrollY > 500) {
-      backToTop.classList.add("is-visible");
-    } else {
-      backToTop.classList.remove("is-visible");
-    }
-  }
-  if (backToTop) {
-    backToTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    toObserve.forEach(function (el) {
+      observer.observe(el);
     });
   }
 
-  /* ---------- Footer year ---------- */
+  /* ---------- Ano do rodapé ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Contact form (mailto fallback) ---------- */
-  var form = document.getElementById("contact-form");
-  var status = document.getElementById("form-status");
-
-  function setError(rowId, show) {
-    var row = document.getElementById(rowId);
-    if (!row) return;
-    row.classList.toggle("has-error", show);
-  }
-
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
+  /* ---------- Formulário de contato (mailto) ---------- */
+  var form = document.querySelector(".contact-form");
   if (form) {
+    var status = form.querySelector(".form-status");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var name = form.querySelector('[name="name"]');
+      var email = form.querySelector('[name="email"]');
+      var message = form.querySelector('[name="message"]');
+      var subject = form.querySelector('[name="subject-type"]').value;
+      var ok = true;
 
-      var isEn = form.getAttribute("data-lang") === "en" || document.documentElement.lang === "en";
-      var subjectSelect = document.getElementById("subject-type");
-      var subjectType = subjectSelect ? subjectSelect.value : "";
-      var name = document.getElementById("name").value.trim();
-      var email = document.getElementById("email").value.trim();
-      var message = document.getElementById("message").value.trim();
-
-      var nameOk = name.length > 1;
-      var emailOk = isValidEmail(email);
-      var messageOk = message.length > 4;
-
-      setError("row-name", !nameOk);
-      setError("row-email", !emailOk);
-      setError("row-message", !messageOk);
-
-      if (!nameOk || !emailOk || !messageOk) {
-        status.textContent = "";
-        status.classList.remove("is-visible");
+      function mark(input, valid) {
+        input.closest(".form-row").classList.toggle("has-error", !valid);
+        if (!valid) ok = false;
+      }
+      mark(name, name.value.trim().length > 0);
+      mark(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+      mark(message, message.value.trim().length > 0);
+      if (!ok) {
+        if (status) status.classList.remove("is-visible");
         return;
       }
 
-      var rawSubject = subjectType
-        ? "[" + subjectType + "] " + name
-        : (isEn ? "Portfolio Inquiry — " : "Contato pelo site — ") + name;
-
-      var rawBody = isEn
-        ? (subjectType ? "Inquiry Type: " + subjectType + "\n" : "") +
-          "Name / Organization: " + name + "\nEmail: " + email + "\n\nContext / Details:\n" + message
-        : (subjectType ? "Objetivo: " + subjectType + "\n" : "") +
-          "Nome / Empresa: " + name + "\nE-mail: " + email + "\n\nMensagem:\n" + message;
-
-      var mailtoUrl =
-        "mailto:ariadne.pinheiro@gmail.com?subject=" +
-        encodeURIComponent(rawSubject) +
-        "&body=" +
-        encodeURIComponent(rawBody);
-
-      window.location.href = mailtoUrl;
-
-      status.textContent = isEn
-        ? "Opening your default email client with the structured message ready to send…"
-        : "Abrindo seu cliente de e-mail com a mensagem pronta para envio…";
-      status.classList.add("is-visible");
+      var body =
+        form.getAttribute("data-body-name") + ": " + name.value.trim() + "\n" +
+        form.getAttribute("data-body-email") + ": " + email.value.trim() + "\n\n" +
+        message.value.trim();
+      var href =
+        "mailto:ariadne.pinheiro@gmail.com" +
+        "?subject=" + encodeURIComponent("[Site] " + subject) +
+        "&body=" + encodeURIComponent(body);
+      if (status) {
+        status.textContent = form.getAttribute("data-status-text");
+        status.classList.add("is-visible");
+      }
+      window.location.href = href;
+    });
+    form.querySelectorAll("input, textarea").forEach(function (input) {
+      input.addEventListener("input", function () {
+        input.closest(".form-row").classList.remove("has-error");
+      });
     });
   }
 })();
