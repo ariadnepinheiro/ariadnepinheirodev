@@ -308,7 +308,7 @@
       .talks { background: var(--green); color: #eef2e4; }
       .talks .container { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: center; }
       .talks figure { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid color-mix(in srgb, #ffffff 22%, transparent); }
-      .talks figure img { width: 100%; aspect-ratio: 4 / 3.1; object-fit: cover; object-position: center 30%; }
+      .talks figure img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
       .talks figcaption { background: var(--green-deep); color: #cfdcbc; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.04em; padding: 0.8rem 1.1rem; }
       .talks h2 { color: #fff; }
       .talks h2 em { font-style: italic; color: #e9b48c; }
