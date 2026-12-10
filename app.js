@@ -204,7 +204,7 @@
         form.getAttribute("data-body-email") + ": " + email.value.trim() + "\n\n" +
         message.value.trim();
       var href =
-        "mailto:ariadne.pinheiro@gmail.com" +
+        "mailto:falecom@ariadnepinheiro.dev" +
         "?subject=" + encodeURIComponent("[Site] " + subject) +
         "&body=" + encodeURIComponent(body);
       if (status) {
