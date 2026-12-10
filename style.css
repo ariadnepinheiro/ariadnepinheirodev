@@ -234,7 +234,7 @@
         content: ""; position: absolute; inset: 0; transform: translate(16px, 16px);
         border: 2px solid var(--leaf); border-radius: var(--radius-lg); z-index: 0;
       }
-      .portrait-frame { position: relative; z-index: 1; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); aspect-ratio: 1 / 1.04; }
+      .portrait-frame { position: relative; z-index: 1; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); aspect-ratio: 4 / 5; }
       .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
       .placeholder-tag {
         position: absolute; z-index: 2; top: 14px; left: 14px;
